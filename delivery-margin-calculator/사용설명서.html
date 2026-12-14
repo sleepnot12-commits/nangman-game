@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사용설명서 | 배달 3사 마진 계산기</title>
+<style>
+  :root{--ink:#1f2328;--ink2:#5a6270;--ink3:#8b93a1;--line:#e6e1d8;--accent:#c2410c;--bg:#faf7f2}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;font-size:15px;line-height:1.75}
+  .page{max-width:780px;margin:0 auto;padding:32px 20px 72px;background:#fff}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+  h1{font-size:27px;line-height:1.32;margin:8px 0 6px;letter-spacing:-.02em}
+  .lead{color:var(--ink2);margin:0 0 26px;font-size:15px}
+  h2{font-size:18px;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line);letter-spacing:-.01em}
+  h3{font-size:15px;margin:22px 0 6px}
+  p{margin:0 0 12px}
+  ol,ul{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:6px}
+  code{background:#f4f0e9;padding:2px 6px;border-radius:6px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+  table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-variant-numeric:tabular-nums}
+  th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right;font-size:14px}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--ink3);font-size:12.5px;font-weight:700}
+  .box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfbf9;margin:14px 0}
+  .box.warn{border-color:#f3e3bb;background:#fff6e0}
+  .box b{color:var(--accent)}
+  .num{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:800;margin-right:8px}
+  .small{color:var(--ink3);font-size:13px}
+  @media print{
+    body{background:#fff}
+    .page{padding:0;max-width:none}
+    h2{break-after:avoid}
+    .box,table{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker">외식 사장님 실무 계산기 · 사용설명서</div>
+  <h1>배달 3사 마진 계산기<br>3분 안에 “이 메뉴 배달로 팔면 얼마 남나” 확인하기</h1>
+  <p class="lead">이 설명서는 <code>index.html</code> 파일 하나와 함께 쓰는 문서입니다. 설치할 것도, 회원가입할 것도 없습니다.</p>
+
+  <h2>0. 먼저 알아 둘 것</h2>
+  <ul>
+    <li>이 계산기는 <b>참고용 도구</b>입니다. 세무 신고·회계·가격 결정을 대신하지 않습니다.</li>
+    <li>들어 있는 수수료·배달비 숫자는 <b>계산 구조를 보여주기 위한 예시</b>입니다. 매출 구간, 지역, 요금제, 계약 조건에 따라 실제 값이 다르고, 요금제는 자주 바뀝니다. <b>사장님 계약서와 배달앱 정산서에 적힌 숫자로 바꿔 쓰세요.</b></li>
+    <li>입력한 값은 서버로 전송되지 않습니다. 브라우저(이 기기)에만 저장되고, 저장 버튼을 누르지 않으면 창을 닫을 때 사라집니다.</li>
+    <li>정확한 값을 넣어도 <b>원가·수수료를 어떻게 잡느냐</b>에 따라 결과가 달라집니다. 이 도구의 목적은 “정답 맞히기”가 아니라 <b>메뉴마다 남는 돈을 같은 기준으로 비교하는 것</b>입니다.</li>
+  </ul>
+
+  <h2>1. 파일 열기</h2>
+  <ol>
+    <li>압축(ZIP)을 풉니다.</li>
+    <li><code>index.html</code> 파일을 <b>더블클릭</b>합니다. 크롬·엣지·사파리에서 열립니다.</li>
+    <li>휴대폰에서는 파일을 저장한 뒤 브라우저로 열거나, 카카오톡 ‘나에게 보내기’ 후 열어도 됩니다. PC에서 여는 것을 권합니다(입력이 편합니다).</li>
+    <li>인터넷이 끊겨도 그대로 작동합니다.</li>
+  </ol>
+  <div class="box"><b>PDF로 남기고 싶다면</b> — 화면 아래 <b>인쇄 · PDF로 저장</b> 버튼을 누르고, 인쇄 대화상자에서 대상을 ‘PDF로 저장’으로 고르세요. 계산 결과가 표로 정리되어 저장됩니다.</div>
+
+  <h2>2. ① 탭 — 메뉴 1개, 채널 비교</h2>
+  <h3>2-1. 메뉴 정보 4칸</h3>
+  <ul>
+    <li><b>판매가</b>: 손님이 앱에서 결제하는 금액.</li>
+    <li><b>재료비</b>: 그 메뉴 1개에 실제로 들어가는 재료값 합계. <b>손질하며 버리는 양(수율)을 반영</b>해서 넣으세요. 예: 양파 3kg을 사서 2.7kg을 쓰면 1g 단가를 3,000g이 아니라 2,700g으로 나눠 잡는 식입니다.</li>
+    <li><b>포장·부자재</b>: 용기, 뚜껑, 수저, 봉투, 비닐 등. 배달·포장에서만 나가는 비용입니다.</li>
+    <li><b>부가세 포함 체크</b>: 판매가에 부가세가 포함된 가격이면 체크한 채로 두세요. 공급가액을 <code>판매가 ÷ 1.1</code>로 계산합니다. 면세 품목이거나 간이과세자라 부가세를 따로 떼지 않는다면 체크를 해제하세요(이때는 판매가 = 공급가액).</li>
+  </ul>
+
+  <h3>2-2. 채널별 조건</h3>
+  <ul>
+    <li><b>중개·이용 %</b>: 배달앱이 주문 건마다 떼가는 중개이용료·이용료 비율.</li>
+    <li><b>결제 %</b>: 카드·간편결제 처리 수수료 비율. 앱이 중개료에 포함해 받는 경우도 있고 따로 받는 경우도 있으니 <b>정산서에서 확인</b>해 나눠 넣으세요.</li>
+    <li><b>배달비 부담(원)</b>: 한 주문에 가게가 내는 배달비. 한 주문에 메뉴가 2개 이상이면, <b>주문 1건 기준으로 나눈 뒤 메뉴 1개 몫</b>으로 넣는 것이 정확합니다. (예: 배달비 3,000원, 평균 2메뉴 → 1,500원)</li>
+    <li><b>쿠폰 부담(원)</b>: 내가 건 쿠폰·할인 중 가게가 부담하는 금액. 쿠폰을 자주 쓰면 이 칸이 마진을 가장 많이 깎습니다.</li>
+  </ul>
+  <div class="box">정산서에서 실제 비율을 뽑는 방법<br>
+  <b>중개·결제 비율(%) = (중개이용료 + 결제수수료) ÷ 매출 × 100</b><br>
+  한 달치 정산서 금액으로 한 번만 계산해 두면, 그 뒤로는 그 숫자를 계속 쓰면 됩니다. 요금제가 바뀌면 그때 다시 뽑으세요.</div>
+
+  <h3>2-3. 결과 읽기</h3>
+  <p>기본 예시(판매가 8,900원 / 재료비 2,400원 / 포장 500원 / 부가세 포함, 배달앱 수수료 6.8%+3.0%, 배달비 부담 2,400원)로 넣으면 이렇게 나옵니다.</p>
+  <table>
+    <thead><tr><th>채널</th><th>공급가액</th><th>수수료</th><th>남는 돈</th><th>마진율</th></tr></thead>
+    <tbody>
+      <tr><td>홀(매장)</td><td>8,091원</td><td>0원</td><td>5,191원</td><td>64.2%</td></tr>
+      <tr><td>배달앱 A (6.8+3.0%)</td><td>8,091원</td><td>793원</td><td>1,998원</td><td>24.7%</td></tr>
+      <tr><td>배달앱 B (9.8+3.0%)</td><td>8,091원</td><td>1,036원</td><td>1,755원</td><td>21.7%</td></tr>
+    </tbody>
+  </table>
+  <p class="small">※ 위 수수료율은 <b>예시</b>입니다. 실제 값은 계약·요금제에 따라 다릅니다.</p>
+  <ul>
+    <li><b>남는 돈</b>은 재료·포장·수수료·배달비·쿠폰을 뺀 금액입니다. 인건비·임대료·전기세는 여기에 없습니다(③ 탭에서 뺍니다).</li>
+    <li><b>마진율</b> = 남는 돈 ÷ 공급가액. 판정 기준은 20% 이상 <b>좋음</b>, 10~20% <b>주의</b>, 10% 미만 <b>위험</b>입니다. 이 기준은 참고용입니다.</li>
+    <li>표에서 <b>가장 많이 남는 채널</b>이 초록색으로 표시됩니다.</li>
+    <li>아래 카드의 <b>“배달 때문에 줄어드는 돈”</b>은 홀에서 팔 때와 배달로 팔 때의 차이입니다. 이 금액이 배달을 계속할 이유(노출·신규 고객)보다 큰지 보세요.</li>
+  </ul>
+
+  <h2>3. ② 탭 — 목표 마진으로 판매가 찾기</h2>
+  <p>“배달로 팔아도 15%는 남게” 하고 싶을 때, 판매가를 얼마로 잡아야 하는지 100원 단위로 계산합니다. 목표 마진율을 바꾸면 표가 바로 다시 계산됩니다.</p>
+  <div class="box warn"><b>주의</b> — 계산된 판매가는 “원가와 수수료를 다 빼고 목표만큼 남는 가격”일 뿐입니다. 손님이 그 가격을 받아 줄지는 <b>경쟁 메뉴 가격, 배달앱 노출, 리뷰, 구성(사이드·음료)</b>이 결정합니다. 가격을 올릴 때는 구성이나 양으로 명분을 만드는 편이 안전합니다.</div>
+
+  <h2>4. ③ 탭 — 월 손익 · 손익분기</h2>
+  <ol>
+    <li>채널별로 <b>한 달 주문 수</b>를 넣습니다(정산서의 주문 건수).</li>
+    <li><b>월 고정비</b>(임대료·인건비·공과금·구독료 등)와 <b>월 광고비</b>(배달앱 광고, 쿠폰 비용 등)를 넣습니다.</li>
+    <li>맨 아래 카드에서 <b>“고정비·광고비 뺀 이익”</b>과 <b>“목표 이익까지 필요한 주문 수”</b>를 봅니다.</li>
+  </ol>
+  <p><b>손익분기 주문 수</b>는 “그 채널만 팔 때, 고정비를 건지려면 한 달에 몇 건 필요한가”입니다. 이 숫자가 지금 주문 수보다 크면, 그 채널만으로는 매장이 서지 않는다는 뜻입니다. 홀 매출을 함께 넣어 판단하세요.</p>
+
+  <h2>5. ④ 탭 — 메뉴 여러 개 한 번에</h2>
+  <ul>
+    <li>메뉴를 한 줄씩 넣으면 메뉴별 남는 돈과 마진율이 표로 나옵니다.</li>
+    <li><b>수수료 %</b> 칸에는 중개+결제를 <b>더한 값</b>을 넣습니다.</li>
+    <li><b>남는 돈 많은 순 정렬</b>로 “효자 메뉴”를, <b>판정 ‘위험’</b>으로 “배달로 팔면 손해인 메뉴”를 찾습니다.</li>
+    <li><b>CSV로 내려받기</b>를 누르면 엑셀에서 열 수 있는 파일이 저장됩니다(휴대폰은 다운로드 폴더 확인).</li>
+  </ul>
+
+  <h2>6. 이 계산기로 바로 하는 세 가지 점검</h2>
+  <ol>
+    <li><b>적자 메뉴 찾기</b> — ④ 탭에 메뉴를 모두 넣고 판정 ‘위험’만 봅니다. 하나라도 있으면 가격·구성·포장을 손봐야 합니다.</li>
+    <li><b>쿠폰이 남기는가</b> — ① 탭에서 쿠폰 부담을 실제로 쓰는 금액으로 올려 봅니다. “할인 3,000원”이 남는 돈을 얼마나 지우는지 숫자로 보입니다.</li>
+    <li><b>앱별 비교</b> — 같은 메뉴를 앱별 요율로 각각 넣어, 어느 앱에서 더 남는지 확인합니다.</li>
+  </ol>
+
+  <h2>7. 자주 묻는 질문</h2>
+  <h3>배달앱 수수료율은 얼마로 넣어야 하나요?</h3>
+  <p>사장님 포털의 <b>정산 내역</b>에서 최근 한 달치 <code>(중개이용료 + 결제수수료) ÷ 매출</code>로 계산해 넣으세요. 앱마다, 요금제마다, 매출 구간마다 다릅니다. 공개된 요율표는 시점에 따라 바뀌므로 이 계산기는 값을 고정해 두지 않고 직접 넣게 만들었습니다.</p>
+  <h3>부가세는 어떻게 처리되나요?</h3>
+  <p>판매가에 부가세가 포함되어 있으면 <code>공급가액 = 판매가 ÷ 1.1</code>로 계산합니다. 부가세 신고용 계산은 아닙니다. 신고는 홈택스 자료나 세무 대리인 기준으로 하세요.</p>
+  <h3>인건비·임대료는 어디에 넣나요?</h3>
+  <p>메뉴 1개 계산(①②④ 탭)에는 넣지 않습니다. ③ 탭의 <b>월 고정비</b>에 합계로 넣으세요.</p>
+  <h3>휴대폰에서도 되나요?</h3>
+  <p>됩니다. 다만 입력 칸이 많아 PC가 편합니다. 저장한 값은 그 브라우저에만 남습니다(다른 기기와 공유되지 않음).</p>
+  <h3>숫자가 이상하게 나와요.</h3>
+  <p>대부분 <b>단위</b> 문제입니다. 판매가는 원, 수수료는 %, 배달비·쿠폰은 원인지 확인하세요. 재료비에 포장비가 이미 들어가 있으면 두 번 빠집니다.</p>
+
+  <h2>8. 파일 구성과 이용 범위</h2>
+  <ul>
+    <li><code>index.html</code> — 계산기 본체(단일 파일)</li>
+    <li><code>사용설명서.html</code> — 이 문서</li>
+    <li><code>README.txt</code> — 파일 설명과 이용 범위</li>
+  </ul>
+  <p class="small">구매하신 분의 매장 운영을 위해 자유롭게 쓰실 수 있습니다. 파일 자체의 재판매·재배포·타 플랫폼 재등록은 금지됩니다. 계산식은 파일 안에 모두 들어 있습니다.</p>
+</div>
+</body>
+</html>
